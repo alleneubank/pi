@@ -22,6 +22,7 @@
 
 ### Fixed
 
+- Fixed fork prereleases on the latest upstream base from showing a false update notification; notices now appear only when upstream advances past the fork's base.
 - Fixed `/login llama.cpp` reporting that no models are loaded before its catalog refresh finished; the guidance now waits for the refresh and points to `/model` when models are available ([#12730](https://github.com/earendil-works/pi/pull/12730) by [@julien-c](https://github.com/julien-c))
 
 - Fixed a session resumed with another working directory, for example after choosing "continue in current cwd" at the missing-cwd prompt, being treated as stored in a custom `--session-dir`: `/new`, `/fork` and `/clone` saved into the old project's folder, `/resume` All listed only that folder, and the resume hint added `--session-dir`. `/clone` and `/fork` of such a session also went back to the missing cwd. Opening a session no longer creates its session directory; it is created when the first session file is written. The resume hint for a session opened from outside the session directory (`pi --session <path>`) gives that path. Based on [#11562](https://github.com/earendil-works/pi/pull/11562) by [@juanibiapina](https://github.com/juanibiapina)
