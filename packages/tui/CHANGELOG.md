@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Mid-prompt skill autocomplete: a slash-led token at a word boundary on any line (e.g. `use /skil`, or `/skil` below pasted context) fuzzy-completes `skill:` commands, inserting a reference the model resolves on demand. Action commands stay at the start of the first line. `Enter` accepts embedded references without submitting the prompt; `Tab` also accepts.
+
 ### Changed
 
 - `tui.editor.deleteCharBackward` and `tui.editor.deleteCharForward` now include `shift+backspace` and `shift+delete` in their defaults, replacing the `Editor`'s hard-coded handling of those keys, so `Input` deletes with them too
