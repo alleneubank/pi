@@ -6,9 +6,12 @@
 
 - Added mid-prompt skill autocomplete for slash-led `skill:` references on later lines; `Enter` or `Tab` accepts them without submitting the prompt.
 - Exported `buildSystemPrompt` from the package root and the lightweight `@earendil-works/pi-coding-agent/system-prompt` subpath.
+- Added system-prompt inspection examples for rendering Pi prompts and capturing, extracting, and comparing other coding agents' prompts.
+- Added runtime-local background Bash processes with explicit backgrounding, PID, output-path, and status-path reporting, a human `/processes` view, process-tree cleanup, and a configurable Shift+Ctrl+B handoff for active model Bash. See [Background processes](docs/usage.md#run-a-background-process).
 
 ### Fixed
 
+- Fixed unresolved Markdown link destinations, including relative paths and fragments, disappearing behind unusable terminal hyperlinks; they now remain visible without invalid OSC 8 links.
 - Fixed fork prereleases on the latest upstream base from showing a false update notification; notices now appear only when upstream advances past the fork's base.
 
 ## [1.10.0] - 2026-12-11
