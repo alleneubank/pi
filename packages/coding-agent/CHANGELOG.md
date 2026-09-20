@@ -11,6 +11,8 @@
 
 - Added mid-prompt skill autocomplete for slash-led `skill:` references on later lines; `Enter` or `Tab` accepts them without submitting the prompt.
 - Exported `buildSystemPrompt` from the package root and the lightweight `@earendil-works/pi-coding-agent/system-prompt` subpath.
+- Added system-prompt inspection examples for rendering Pi prompts and capturing, extracting, and comparing other coding agents' prompts.
+- Added runtime-local background Bash processes with explicit backgrounding, PID, output-path, and status-path reporting, a human `/processes` view, process-tree cleanup, and a configurable Shift+Ctrl+B handoff for active model Bash. See [Background processes](docs/usage.md#run-a-background-process).
 - Added `SessionManager.getCustomSessionDir()`, the custom session directory (`--session-dir`, `PI_CODING_AGENT_SESSION_DIR` or the `sessionDir` setting), or `undefined` for default storage
 
 - Added MCP `2026-07-28`, the stateless revision. Pi still starts every connection with `initialize`, so existing servers work as before. Servers that reject `initialize` are spoken to with `2026-07-28`, and their tool list changes are followed with `subscriptions/listen`; a stdio server that exits or refuses `server/discover` after rejecting `initialize` is started once more. `"protocol": "2026-07-28"` in `mcp.json` uses it with servers that speak both revisions. See [Protocol versions](docs/mcp.md#protocol-versions). Based on [#12479](https://github.com/earendil-works/pi/pull/12479) by [@dmmulroy](https://github.com/dmmulroy) ([#10416](https://github.com/earendil-works/pi/issues/10416))
@@ -23,6 +25,7 @@
 ### Fixed
 
 - Fixed fork prereleases on the latest upstream base from showing a false update notification; notices now appear only when upstream advances past the fork's base.
+- Fixed unresolved Markdown link destinations, including relative paths and fragments, disappearing behind unusable terminal hyperlinks; they now remain visible without invalid OSC 8 links.
 - Fixed `/login llama.cpp` reporting that no models are loaded before its catalog refresh finished; the guidance now waits for the refresh and points to `/model` when models are available ([#12730](https://github.com/earendil-works/pi/pull/12730) by [@julien-c](https://github.com/julien-c))
 
 - Fixed a session resumed with another working directory, for example after choosing "continue in current cwd" at the missing-cwd prompt, being treated as stored in a custom `--session-dir`: `/new`, `/fork` and `/clone` saved into the old project's folder, `/resume` All listed only that folder, and the resume hint added `--session-dir`. `/clone` and `/fork` of such a session also went back to the missing cwd. Opening a session no longer creates its session directory; it is created when the first session file is written. The resume hint for a session opened from outside the session directory (`pi --session <path>`) gives that path. Based on [#11562](https://github.com/earendil-works/pi/pull/11562) by [@juanibiapina](https://github.com/juanibiapina)
