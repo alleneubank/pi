@@ -9,6 +9,8 @@
 - `pi.getAllTools()` reports each tool's `outputSchema`
 - Codemode scripts can call `api(...)`: a namespace's signatures (an index of its tools when large), tools by name in any spelling (`github`, `mcp__github__get_me`, `github.get_me`), or a search (`{ query, namespace? }`), as compact TypeScript
 - `models.json` `compat.supportsTemperature` accepts `"effort-none"`, which sends `temperature` only when the request's reasoning effort is `none` on `openai-completions`, `openai-responses`, and `azure-openai-responses`, and means `false` on other APIs. See [models-configuration.md](docs/models-configuration.md)
+- Added system-prompt inspection examples for rendering Pi prompts and capturing, extracting, and comparing other coding agents' prompts.
+- Added runtime-local background Bash processes with explicit backgrounding, PID, output-path, and status-path reporting, a human `/processes` view, process-tree cleanup, and a configurable Shift+Ctrl+B handoff for active model Bash. See [Background processes](docs/usage.md#run-a-background-process).
 
 ### Changed
 
@@ -19,6 +21,7 @@
 ### Fixed
 
 - Fixed fork prereleases on the latest upstream base from showing a false update notification; notices now appear only when upstream advances past the fork's base.
+- Fixed unresolved Markdown link destinations, including relative paths and fragments, disappearing behind unusable terminal hyperlinks; they now remain visible without invalid OSC 8 links.
 - Fixed codemode's `searchTools(query, { namespace })` ranking by the namespace's own description and instructions, which every tool in it shares, so a word of the namespace matched all its tools
 - Fixed every request failing when an MCP tool with `direct` exposure has a parameter name providers reject (`$vectorSearch`); such a tool is reached from codemode instead, and `/mcp` problems say so
 - Fixed the llama.cpp model list staying empty when the server is configured only through `LLAMA_BASE_URL` (and `LLAMA_API_KEY`): the catalog refresh at startup and after `/login` read only a stored `/login` credential, so models appeared only after `/llama` and were gone again after a restart ([#12096](https://github.com/earendil-works/pi/issues/12096))
