@@ -15,6 +15,7 @@
 
 - Fixed unresolved Markdown link destinations, including relative paths and fragments, disappearing behind unusable terminal hyperlinks; they now remain visible without invalid OSC 8 links.
 - Fixed fork prereleases on the latest upstream base from showing a false update notification; notices now appear only when upstream advances past the fork's base.
+- Fixed the questionnaire extension example not reporting blocked program status (OSC 7501) while it waits for an answer; it now reports `kind=question` and the first question's prompt
 
 ## [1.10.0] - 2026-12-11
 
