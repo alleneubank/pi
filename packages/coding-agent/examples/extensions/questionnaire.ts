@@ -6,8 +6,8 @@
  * Per-question multiSelect: toggle choices, then confirm the answer
  */
 
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Editor, type EditorTheme, Text, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
+import type { ExtensionAPI, KeybindingsManager, Theme } from "@earendil-works/pi-coding-agent";
+import { Editor, type EditorTheme, Text, type TUI, visibleWidth, wrapTextWithAnsi } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 
 // Types
@@ -138,7 +138,12 @@ export default function questionnaire(pi: ExtensionAPI) {
 			let removeAbortListener = () => {};
 			let result: QuestionnaireResult;
 			try {
-				result = await ctx.ui.custom<QuestionnaireResult>((tui, theme, kb, done) => {
+				const component = (
+					tui: TUI,
+					theme: Theme,
+					kb: KeybindingsManager,
+					done: (result: QuestionnaireResult) => void,
+				) => {
 					// State
 					let currentTab = 0;
 					let optionIndex = 0;
@@ -494,6 +499,9 @@ export default function questionnaire(pi: ExtensionAPI) {
 						},
 						handleInput,
 					};
+				};
+				result = await ctx.ui.custom<QuestionnaireResult>(component, {
+					blocked: { kind: "question", message: questions[0].prompt },
 				});
 			} finally {
 				removeAbortListener();
